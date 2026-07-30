@@ -1,0 +1,96 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 18px 8%;
+
+  background: rgba(33, 33, 33, 0.7);
+  backdrop-filter: blur(10px);
+
+  color: white;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #ff9800;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-size: 18px;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: #ff9800;
+}
+
+.nav-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.theme-btn,
+.menu-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.menu-btn {
+  display: none;
+}
+
+@media (max-width:768px) {
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 80px;
+    left: -100%;
+    width: 100%;
+    background: #2d014d;
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 0;
+    transition: .4s;
+  }
+
+  .nav-links.active {
+    left: 0;
+  }
+}
+
+body.light-theme .navbar {
+  background: rgba(255,255,255,0.8);
+}
+
+body.light-theme .nav-links a,
+body.light-theme .theme-btn,
+body.light-theme .menu-btn {
+  color: black;
+}
+
+body.light-theme .logo {
+  color: #ff6600;
+}
